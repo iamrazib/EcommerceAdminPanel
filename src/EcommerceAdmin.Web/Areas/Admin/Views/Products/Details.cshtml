@@ -1,0 +1,120 @@
+@model Product
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h4 mb-0 text-primary">
+            <i class="bi bi-eye-fill me-2"></i>Product Details
+        </h1>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <strong>Overview</strong>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-4">
+
+                <!-- Left: Details -->
+                <div class="col-12 col-lg-8">
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Product ID</div>
+                            <div class="fw-semibold">@Model.ProductId</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Category</div>
+                            <div class="fw-semibold">@Model.Category?.Name</div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="text-muted small">Name</div>
+                            <div class="fw-semibold">@Model.Name</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Price</div>
+                            <div class="fw-semibold">@Model.Price.ToString("0.00")</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Stock</div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge @(Model.Stock > 0 ? "bg-success" : "bg-danger")">
+                                    @(Model.Stock > 0 ? "In stock" : "Out")
+                                </span>
+                                <div class="fw-semibold">@Model.Stock</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Featured</div>
+                            <span class="badge @(Model.IsFeatured ? "bg-primary" : "bg-secondary")">
+                                @(Model.IsFeatured ? "Yes" : "No")
+                            </span>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="text-muted small">Description</div>
+                            <div class="p-3 bg-light rounded">
+                                @(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="text-muted small">Image URL</div>
+                            <div class="text-break">
+                                @(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "—" : Model.ImageUrl)
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right: Image Preview -->
+                <div class="col-12 col-lg-4">
+                    <div class="border rounded p-3 bg-light h-100">
+                        <div class="text-muted small mb-2">Image Preview</div>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl"
+                                 alt="@Model.Name"
+                                 class="img-fluid rounded"
+                                 onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';" />
+
+                            <div id="imgFallback" class="text-muted small mt-2" style="display:none;">
+                                Image link is not valid or cannot be loaded.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-muted small">No image available.</div>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="card-footer bg-white d-flex justify-content-end gap-2">
+            <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-primary">
+                <i class="bi bi-pencil-square me-1"></i> Edit
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Back
+            </a>
+        </div>
+    </div>
+</div>

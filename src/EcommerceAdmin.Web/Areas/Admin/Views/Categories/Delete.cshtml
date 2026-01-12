@@ -1,0 +1,117 @@
+@model Category
+@{
+    ViewData["Title"] = "Delete Category";
+}
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h4 mb-0 text-danger">
+            <i class="bi bi-trash3-fill me-2"></i>Delete Category
+        </h1>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-circle me-1"></i> @TempData["Error"]
+        </div>
+    }
+    @if (ViewBag.HasProducts == true)
+    {
+        <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
+            <i class="bi bi-shield-lock mt-1"></i>
+            <div>
+                This category has products, so it <strong>cannot be deleted</strong>.
+                <div class="small">Move or delete the products first, then try again.</div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card-header bg-danger text-white d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Confirm Delete</strong>
+            </div>
+            <span class="badge bg-light text-danger">Danger</span>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        
+
+        <div class="card-body">
+
+            @if (ViewBag.HasProducts == true)
+            {
+                <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
+                    <i class="bi bi-shield-lock mt-1"></i>
+                    <div>
+                        Deletion is disabled because this category still contains products.
+                        <div class="small">Remove/move the products first.</div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+                    <i class="bi bi-exclamation-circle mt-1"></i>
+                    <div>
+                        Are you sure you want to delete <strong>@Model.Name</strong>?
+                        <div class="small">This action cannot be undone.</div>
+                    </div>
+                </div>
+            }
+
+            @* <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+                <i class="bi bi-exclamation-circle mt-1"></i>
+                <div>
+                    Are you sure you want to delete <strong>@Model.Name</strong>?
+                    <div class="small">This action cannot be undone.</div>
+                </div>
+            </div> *@
+
+            <h6 class="text-uppercase text-muted mb-3">Category Information</h6>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="text-muted small">Category ID</div>
+                    <div class="fw-semibold">@Model.CategoryId</div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="text-muted small">Name</div>
+                    <div class="fw-semibold">@Model.Name</div>
+                </div>
+
+                <div class="col-12">
+                    <div class="text-muted small">Description</div>
+                    <div class="p-3 bg-light rounded">
+                        @(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white d-flex justify-content-end gap-2">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-x-circle me-1"></i> Cancel
+            </a>
+
+            <form asp-action="Delete" method="post" class="m-0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="CategoryId" />
+                <button type="submit" class="btn btn-danger" @(ViewBag.HasProducts == true ? "disabled" : "")>
+                    <i class="bi bi-trash me-1"></i> Delete
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,172 @@
+@model Product
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h4 mb-0 text-primary">
+            <i class="bi bi-bag-plus-fill me-2"></i>Add Product
+        </h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <strong>Product Details</strong>
+        </div>
+
+        <div class="card-body">
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <form asp-action="Create" method="post" class="row g-3" novalidate>
+                @Html.AntiForgeryToken()
+
+                <!-- Name -->
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label">Name <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-box-seam"></i></span>
+                        <input asp-for="Name" class="form-control" placeholder="e.g., Wireless Mouse" />
+                    </div>
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+
+                <!-- Category -->
+                <div class="col-md-6">
+                    <label asp-for="CategoryId" class="form-label">Category <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-tags"></i></span>
+                        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+                            <option value="">-- Select Category --</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                </div>
+
+                <!-- Price -->
+                <div class="col-md-4">
+                    <label asp-for="Price" class="form-label">Price <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-currency-dollar"></i></span>
+                        <input asp-for="Price" class="form-control" placeholder="e.g., 499.99" />
+                    </div>
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+
+                <!-- Stock -->
+                <div class="col-md-4">
+                    <label asp-for="Stock" class="form-label">Stock <span class="text-danger">*</span></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-boxes"></i></span>
+                        <input asp-for="Stock" type="number" class="form-control" placeholder="e.g., 25" />
+                    </div>
+                    <span asp-validation-for="Stock" class="text-danger small"></span>
+                </div>
+
+                <!-- Featured -->
+                <div class="col-md-4 d-flex align-items-end">
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" asp-for="IsFeatured" />
+                        <label class="form-check-label fw-semibold" asp-for="IsFeatured">
+                            Featured Product
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Image URL -->
+                <div class="col-md-12">
+                    <label asp-for="ImageUrl" class="form-label">Image URL</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-image"></i></span>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="e.g., https://..." />
+                    </div>
+                    <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                        <textarea asp-for="Description" class="form-control" rows="4"
+                                  placeholder="Write a short description..."></textarea>
+                    </div>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <!-- Buttons -->
+                <div class="col-12 d-flex justify-content-end gap-2 pt-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle me-1"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check2-circle me-1"></i> Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@* <h2>Create Product</h2>
+<hr />
+
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Stock" class="form-label"></label>
+        <input asp-for="Stock" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label class="form-label">Category</label>
+        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories"></select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ImageUrl" class="form-label"></label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <div class="form-check">
+            <input class="form-check-input" asp-for="IsFeatured" />
+            <label class="form-check-label" asp-for="IsFeatured"></label>
+        </div>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary" asp-action="Index">Back</a>
+    </div>
+</form>
+ *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

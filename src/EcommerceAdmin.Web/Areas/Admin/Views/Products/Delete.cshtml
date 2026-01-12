@@ -1,0 +1,113 @@
+@model Product
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h4 mb-0 text-danger">
+            <i class="bi bi-trash3-fill me-2"></i>Delete Product
+        </h1>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to List
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-danger text-white d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Confirm Delete</strong>
+            </div>
+            <span class="badge bg-light text-danger">Danger</span>
+        </div>
+
+        <div class="card-body">
+            <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+                <i class="bi bi-exclamation-circle mt-1"></i>
+                <div>
+                    Are you sure you want to delete <strong>@Model.Name</strong>?
+                    <div class="small">This action cannot be undone.</div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left: Info -->
+                <div class="col-12 col-lg-8">
+                    <h6 class="text-uppercase text-muted mb-3">Product Information</h6>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="text-muted small">Product ID</div>
+                            <div class="fw-semibold">@Model.ProductId</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Category</div>
+                            <div class="fw-semibold">@Model.Category?.Name</div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="text-muted small">Name</div>
+                            <div class="fw-semibold">@Model.Name</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Price</div>
+                            <div class="fw-semibold">@Model.Price.ToString("0.00")</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="text-muted small">Stock</div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge @(Model.Stock > 0 ? "bg-success" : "bg-danger")">
+                                    @(Model.Stock > 0 ? "In stock" : "Out")
+                                </span>
+                                <div class="fw-semibold">@Model.Stock</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Image preview (optional) -->
+                <div class="col-12 col-lg-4">
+                    <div class="border rounded p-3 bg-light h-100">
+                        <div class="text-muted small mb-2">Image Preview</div>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl"
+                                 alt="@Model.Name"
+                                 class="img-fluid rounded"
+                                 onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';" />
+
+                            <div id="imgFallback" class="text-muted small mt-2" style="display:none;">
+                                Image link is not valid or cannot be loaded.
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-muted small">No image available.</div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white d-flex justify-content-end gap-2">
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Cancel
+            </a>
+
+            <form asp-action="Delete" method="post" class="m-0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ProductId" />
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-trash me-1"></i> Delete
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
